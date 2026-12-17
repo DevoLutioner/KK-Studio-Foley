@@ -2,7 +2,7 @@
 
 适用于 **Koikatu / Koikatsu 的 CharaStudio**。插件根据角色的落脚、转身、抬手和身体接触生成拟音。可以在普通动画、Timeline 和原版 MMD Director（MMDD）中使用。
 
-**[下载 v2.5.6 安装包](https://github.com/DevoLutioner/KK-Studio-Foley/releases/download/v2.5.6/KK-Studio-Foley-2.5.6-KK.zip)**　·　[版本记录与 SHA-256 校验文件](https://github.com/DevoLutioner/KK-Studio-Foley/releases)
+**[下载 v2.5.7 安装包](https://github.com/DevoLutioner/KK-Studio-Foley/releases/download/v2.5.7/KK-Studio-Foley-2.5.7-KK.zip)**　·　[版本记录与 SHA-256 校验文件](https://github.com/DevoLutioner/KK-Studio-Foley/releases)
 
 请下载文件名以 `-KK.zip` 结尾的附件。本仓库提供安装包和使用文档，GitHub 自动生成的 Source code 压缩包只含文档。
 
@@ -22,6 +22,19 @@
 - **身体与衣料。** 按需要调整挥臂、手掌接触和衣料摩擦。环境底噪和混响可单独调节。想检查暂停时的干声，可先关闭环境底噪并把混响调低。
 - **原版 MMDD。** 插件通过 VNGE 只读获取播放状态、帧号和帧率，并读取角色姿势。保留 MMDD 原有脚本、播放控制和音乐轨。原版 MMDD 下由插件自行估算脚底支撑高度。
 - **录制。** 支持对接 VideoExport。首次使用建议先导出一小段，检查拟音和音乐的音量平衡。
+
+### v2.5.7 用原版 VideoExport 导出 MMDD 舞蹈
+
+支持 **VideoExport 2.1.1 + MMD Director 3.0**。升级拟音 DLL 即可，保留原来的 VE、配套 FFmpeg 和 MMDD 脚本。
+
+1. 在拟音面板打开总开关和「环境与录制 → 混入拟音」。只想录动作声和音乐时可关闭底噪。
+2. 在 MMDD 加载动作和 WAV 音乐，选择 **For Record（录制用）**，让动作随录制帧推进。确认需要的音轨已启用且未静音。
+3. 在 VE 勾选 **自动生成视频** 和 **包含音频（Include Audio）**，选择 **MP4**。建议录制和输出帧率都设为 30 或 60。录制帧率须为输出帧率的整数倍。
+4. 确保录制期间 MMDD 正在播放。录完后请等日志出现 `Stock VE Foley mixed` 再移动视频或退出。首次使用建议先试录几秒。
+
+拟音按录制帧生成，合成 48 kHz 立体声 AAC，视频流直接复制。无需另装 VE 音频插件。若 VE 已通过其他音频插件混入声音，拟音会保留这条音轨并叠加动作声，此时请由该插件负责音乐，以免重复。关闭 VE 的「包含音频」或拟音的「混入拟音」会跳过本插件的合成步骤。
+
+此功能只处理自动生成的 MP4。它不会录制系统声音或自动收集场景内所有 BGM。请预留临时 WAV 和一份视频副本的磁盘空间。若合成失败，检查日志中的 `VE Foley bypassed`，原始 VE 视频仍保留。
 
 ### 可选的双人互动音库
 
