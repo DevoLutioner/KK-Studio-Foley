@@ -2,7 +2,7 @@
 
 适用于 **Koikatu / Koikatsu 的 CharaStudio**。插件根据角色的落脚、转身、抬手和身体接触生成拟音。可以在普通动画、Timeline 和原版 MMD Director（MMDD）中使用。
 
-**[下载 v2.5.5 安装包](https://github.com/DevoLutioner/KK-Studio-Foley/releases/download/v2.5.5/KK-Studio-Foley-2.5.5-KK.zip)**　·　[版本记录与 SHA-256 校验文件](https://github.com/DevoLutioner/KK-Studio-Foley/releases)
+**[下载 v2.5.6 安装包](https://github.com/DevoLutioner/KK-Studio-Foley/releases/download/v2.5.6/KK-Studio-Foley-2.5.6-KK.zip)**　·　[版本记录与 SHA-256 校验文件](https://github.com/DevoLutioner/KK-Studio-Foley/releases)
 
 请下载文件名以 `-KK.zip` 结尾的附件。本仓库提供安装包和使用文档，GitHub 自动生成的 Source code 压缩包只含文档。
 
@@ -34,6 +34,14 @@
 | `balm_01.wav` 至 `balm_08.wav` | 8 |
 
 使用 48 kHz、16 位、单声道 PCM WAV，标准 44 字节文件头，每条 2,400 至 48,000 个采样点。安装包不附带个人录音、游戏文件、音乐、动作或第三方插件。
+
+## v2.5.6 带声音的场景卡
+
+载入 SD 场景卡时，工作室可能还在清理资源，背景音乐就已经开始播放，听起来像卡住或重复了开头的一小段。
+
+启用拟音后，读卡期间会暂停角色采样，丢弃旧场景中尚未播放的动作声，让已发出的拟音平滑收尾。新场景的工作室 BGM、环境声和受支持的角色语音会等加载稳定后再起播。正常情况下等待三个稳定帧，连续低帧率时最多额外等约 2.5 秒。这个调整不会加快读卡本身。
+
+此机制只在加载或清空场景时启用。普通暂停、追加导入和 MMDD 原音乐轨不受这段等待影响。使用独立播放引擎的第三方音轨不在保护范围内。
 
 ## v2.5.5 停顿修复
 
